@@ -1,0 +1,29 @@
+import requests
+
+
+_request_id = 0
+
+
+def call(method: str, **params) -> str:
+    """
+    Call the Anki-Connect API with a method and associated parameters.
+    If the call succeeds, return the result.
+    """
+    global _request_id
+    _request_id += 1
+    body = {
+        "jsonrpc": "2.0",
+        "id": _request_id,
+        "method": method,
+        "params": params,
+    }
+    
+    response_obj = requests.post(
+        "http://localhost:8765/api/v1", json=body,
+    ).json()
+    if response_obj["id"] != _request_id:
+        raise RuntimeError(f"Unexpected response ID: {response_obj["id"]}")
+    if "error" in response_obj:
+        raise RuntimeError(response_obj["error"])
+
+    return response_obj["result"]

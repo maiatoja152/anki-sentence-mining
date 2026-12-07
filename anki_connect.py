@@ -1,10 +1,11 @@
 import requests
+import time
 
 
 _request_id = 0
 
 
-def call(method: str, **params) -> str:
+def call(method: str, **params) -> dict:
     """
     Call the Anki-Connect API with a method and associated parameters.
     If the call succeeds, return the result.
@@ -27,3 +28,19 @@ def call(method: str, **params) -> str:
         raise RuntimeError(response_obj["error"])
 
     return response_obj["result"]
+
+
+def wait_for_operation(handle: dict, timeout=300) -> dict:
+    """Poll an operation until it succeeds or fails"""
+    deadline = time.monotonic() + timeout
+    sleep_time = 0.25
+    while True:
+        operation = call("operations.get", operationId=handle["operationId"])
+        if operation["state"] == "succeeded":
+            return operation["result"]
+        if operation["state"] in ("failed", "cancelled"):
+            raise RuntimeError(operation["error"])
+        if time.monotonic() >= deadline:
+            raise TimeoutError("Operation is still pending; retain the handle")
+        time.sleep(sleep_time)
+        sleep_time = min(sleep_time * 1.5, 2)

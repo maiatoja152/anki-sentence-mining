@@ -1,5 +1,8 @@
 # anki-sentence-mining
 A Python script that script uses [Anki-Connect](https://github.com/FooSoft/anki-connect) to automate creating [Anki](https://apps.ankiweb.net/) notes for [sentence mining](https://refold.la/roadmap/library/sentence-mining). The script scrapes online sites for word meanings, IPA, gender, images, etc. and includes everything in the Anki note as properly formatted HTML.
+## Dependencies
+- **Astral uv**: This project uses [uv](https://docs.astral.sh/uv/) for project and Python package management.
+- **Anki-Connect**: The script requires that an Anki-Connect API server is running. By default, it will send requests to `localhost` on port `8765` which is the default port used by Anki-Connect. [Install](https://ankiweb.net/shared/info/2055492159) Anki-Connect as an Anki add-on on the local machine and the server will run while Anki is running.
 ## Usage
 <code>uv run <i>language</i> <i>sentence</i> <i>word</i></code>
 ### Arguments

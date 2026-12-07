@@ -17,3 +17,5 @@ A Python script that script uses [Anki-Connect](https://github.com/FooSoft/anki-
 ## Supported Languages
 - French (fr)
 - _Portuguese coming soon_
+## Reflection (for college assignment)
+Clearly, I have used Git for version control while developing this project. The part I mainly found challenging was scraping data from Le Dictionnaire because, as I realized while working on it, every page does not follow the same format! However, Beautiful Soup (bs4) was great to work with as usual and I was able to overcome that. It was quite rewarding using the (new and improved) Anki-Connect API because it really lets you accomplish a lot with simple API calls. None of this would be possible without Anki-Connect. I have not learned much in this course but I learned a bunch while working on this project and it was very enjoyable!

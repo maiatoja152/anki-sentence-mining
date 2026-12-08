@@ -12,8 +12,8 @@ A Python script that script uses [Anki-Connect](https://github.com/FooSoft/anki-
 ### Options
 - `-t`, `--nested-tag`: Extra nested tag to add to the note indicating the source. For example, `-t My-Book` could result in a tag like **French::Sentence-Mining::My-Book** depending on your [configuration](#configuration).
 ### Examples
-- `uv run fr "Apprendre une langue c'est bon!" langue`
-- `uv run fr "Pour ceux qui viendront après." après -t Clair-Obscur`
+- `uv run anki_sentence_mining.py fr "Je ne connais pas ce mot" mot`
+- `uv run anki_sentence_mining.py fr "Pour ceux qui viendront après." après -t Clair-Obscur`
 ## Supported Languages
 - French (fr)
 - _Portuguese coming soon_

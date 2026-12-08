@@ -1,0 +1,7 @@
+anki_connect:
+  host: "localhost"
+  port: 8765
+deck: "Parent::{language}::Sentence Mining"
+note_type: "Basic"
+tag: "{language}::Sentence-Mining"
+open_note_in_browser: true

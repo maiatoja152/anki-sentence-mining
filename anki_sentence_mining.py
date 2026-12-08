@@ -4,6 +4,7 @@ from bs4 import BeautifulSoup
 
 from languages import french
 import anki_connect
+from config import config
 
 
 module_by_language = {
@@ -124,13 +125,13 @@ def create_note(
         "fr": "French",
     }
     language_name = language_name_by_code[language]
-    tag = f"{language_name}::Sentence-Mining"
+    tag = config["tag"].format(language=language_name)
     if nested_tag:
         tag += f"::{nested_tag}"
     return anki_connect.call(
         "notes.create",
-        noteType={ "name": "Basic" },
-        deck={ "name": f"Parent::{language_name}::Sentence Mining" },
+        noteType={ "name": config["note_type"]},
+        deck={ "name": config["deck"].format(language=language_name) },
         fields=get_note_fields(sentence, word_info),
         tags=(tag,),
     )["noteId"]
@@ -146,7 +147,8 @@ def main() -> None:
         args.nested_tag,
     )
     print(f"Note created (nid: {note_id})")
-    anki_connect.call("browser.open", query=f"nid:{note_id}")
+    if config["open_note_in_browser"]:
+        anki_connect.call("browser.open", query=f"nid:{note_id}")
 
 
 if __name__ == "__main__":

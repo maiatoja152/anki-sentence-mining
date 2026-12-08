@@ -1,5 +1,6 @@
 import requests
 import time
+from config import config
 
 
 _request_id = 0
@@ -19,8 +20,10 @@ def call(method: str, **params) -> dict:
         "params": params,
     }
     
+    host = config["anki_connect"]["host"]
+    port = config["anki_connect"]["port"]
     response_obj = requests.post(
-        "http://localhost:8765/api/v1", json=body,
+        f"http://{host}:{port}/api/v1", json=body,
     ).json()
     if response_obj["id"] != _request_id:
         raise RuntimeError(f"Unexpected response ID: {response_obj["id"]}")

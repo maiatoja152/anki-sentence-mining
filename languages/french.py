@@ -25,15 +25,15 @@ def ledictionnaire_get_word_and_type(container: Tag) -> dict:
 def ledictionnaire_get_ipa_and_gender(container: Tag) -> dict:
     """Get the IPA and gender of a word on Le Dictionnaire"""
     ipa_and_gender_container = container.find(class_="motboxinfo")
-    assert ipa_and_gender_container is not None
-    ipa_gender_string = str(ipa_and_gender_container)
-    ipa_match = re.search(r"\[(.*)\]", ipa_gender_string)
     result = {}
-    if ipa_match:
-        result["ipa"] = ipa_match.group(1)
-    gender_match = re.search(r"(masculin|féminin)", ipa_gender_string.lower())
-    if gender_match:
-        result["gender"] = gender_match.group()
+    if ipa_and_gender_container is not None:
+        ipa_gender_string = str(ipa_and_gender_container)
+        ipa_match = re.search(r"\[(.*)\]", ipa_gender_string)
+        if ipa_match:
+            result["ipa"] = ipa_match.group(1)
+        gender_match = re.search(r"(masculin|féminin)", ipa_gender_string.lower())
+        if gender_match:
+            result["gender"] = gender_match.group()
     return result
 
 
